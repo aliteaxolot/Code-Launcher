@@ -1,6 +1,10 @@
-﻿# Code Launcher
+# Code Launcher
 
 Code Launcher is a Windows desktop app that remembers how you work on each project. Pick a folder, review the launch plan, and start your editor, PowerShell command, browser tabs, and other tools together.
+
+[![Code Launcher detects a Vite project, saves a browser tab and previews the launch plan](media/demo.gif)](media/demo.mp4)
+
+[Download the 15-second demo (MP4)](https://raw.githubusercontent.com/aliteaxolot/Code-Launcher/main/media/demo.mp4)
 
 Say you switch between a Vite site and a Python script. The site needs a dev server, a browser, and a few reference tabs. The script just needs an editor and a terminal. Save each setup once and you can switch projects without hunting for the right folder, port, or command. Named profiles let you keep more than one setup for the same folder.
 
