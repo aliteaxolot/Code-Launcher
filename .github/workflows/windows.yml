@@ -1,12 +1,16 @@
 name: Build Windows installer
 on:
   workflow_dispatch:
+  push:
+    tags: ['v*']
 
 permissions:
   contents: read
 
 jobs:
   installer:
+    permissions:
+      contents: write
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
@@ -26,3 +30,12 @@ jobs:
           name: Code-Launcher-Windows-x64
           path: dist/*.exe
           if-no-files-found: error
+      - name: Publish Windows installer
+        if: github.event_name == 'push'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "Tag must match package.json version" }
+          gh release create "v$version" "dist/Code-Launcher-Setup-$version.exe" --verify-tag --title "Code Launcher v$version" --generate-notes
