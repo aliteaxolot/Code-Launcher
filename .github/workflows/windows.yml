@@ -1,0 +1,28 @@
+name: Build Windows installer
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build x64 installer
+        run: npx --yes electron-builder@26.18.0 --win nsis --x64 --publish never
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Code-Launcher-Windows-x64
+          path: dist/*.exe
+          if-no-files-found: error

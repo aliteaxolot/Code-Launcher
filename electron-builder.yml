@@ -1,0 +1,9 @@
+appId: com.aliteaxolot.codelauncher
+productName: Code Launcher
+files:
+  - src/**/*
+  - package.json
+nsis:
+  artifactName: Code-Launcher-Setup-${version}.exe
+  oneClick: false
+  allowToChangeInstallationDirectory: true
