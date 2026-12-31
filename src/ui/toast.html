@@ -1,0 +1,20 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141414;color:#fafafa;font:13px/18px "Segoe UI",sans-serif;user-select:none;cursor:grab;border:1px solid #404040;padding:10px 13px}
+body:active{cursor:grabbing}
+header,main{display:flex;align-items:center;gap:10px}
+header{height:26px}
+img{pointer-events:none}
+h1{font-size:15px;line-height:20px;margin:0;font-weight:600}
+button{cursor:pointer;font:inherit;border:0;border-radius:5px}
+#dismiss{background:none;color:#bbb;font-size:20px;width:26px;height:26px;margin-left:auto}
+#dismiss:hover{background:#333;color:white}
+main{margin-top:7px;gap:14px}
+p{margin:0;flex:1;color:#ccc;overflow-wrap:anywhere;max-height:54px;overflow:auto}
+#act{background:#f4f4f4;color:#101010;padding:6px 15px;font-weight:600}
+#act:hover{background:#ddd}
+</style></head>
+<body title="Drag right or down to dismiss"><header><img width="21" src="logo.svg" alt=""><h1></h1><button id="dismiss" aria-label="Dismiss">&times;</button></header>
+<main><p></p><button id="act"></button></main></body></html>
