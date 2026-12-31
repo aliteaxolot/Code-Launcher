@@ -8,31 +8,48 @@
 <link rel="icon" href="logo.svg">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101113;color:#faf9f5;font:16px/1.5 'Segoe UI',Arial,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 78% 37%,#19251f,transparent 48%),#0c0e10;color:#faf9f5;font:16px/1.5 'Segoe UI',Arial,sans-serif}
 header,main,footer{width:min(1190px,90%);margin:auto}
 header,footer,.brand,a,.caption{display:flex;align-items:center;gap:10px}
 header,footer,.caption{justify-content:space-between}
 header{height:88px;border-bottom:1px solid #303134}
-.brand{font-size:20px;font-weight:650;letter-spacing:-.7px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.7px}
 a{color:inherit;text-decoration:none;font-weight:600}
 .source{border:1px solid #45464b;border-radius:10px;padding:10px 17px;font-size:14px}
 .source:hover{background:#292a2c}
-main{display:grid;grid-template-columns: .92fr 1.18fr;gap:5%;align-items:center;min-height:calc(100svh - 165px);padding:74px 0}
+main{display:grid;grid-template-columns: .92fr 1.18fr;gap:5%;align-items:center;padding:clamp(58px,8vh,110px) 0}
 small,.caption,footer{font:13px/1.5 Consolas,monospace;color:#abaeb5}
 .tag{color:#c5fa82;letter-spacing:1.6px;text-transform:uppercase}
-h1{font-size:clamp(46px,5.45vw,78px);letter-spacing:-.064em;line-height:1.02;margin:20px 0 24px;font-weight:650}
+h1{font-size:clamp(46px,5.8vw,84px);letter-spacing:-.064em;line-height:1.02;margin:20px 0 24px;font-weight:700}
 em{color:#c5fa82;font-style:normal}
 p{max-width:410px;font-size:19px;line-height:1.6;color:#bbbcc1;margin:0 0 32px}
 .download{width:fit-content;padding:16px 23px;background:#c5fa82;color:#13200b;border-radius:11px;font-size:17px;margin-bottom:13px}
 .download:hover{background:#daffaf}
 figure{margin:0;min-width:0}
-.frame{background:linear-gradient(135deg,#bbef87,#688575 58%,#364a4a);padding:5%;border-radius:21px;box-shadow:0 24px 58px #0004}
+.frame{position:relative;padding:10px;border-radius:20px;background:linear-gradient(135deg,#465343,#1a201e 45%,#303b38);border:1px solid #566153;box-shadow:0 28px 64px #0006}
+figure{position:relative;isolation:isolate}
+figure:before{content:"";position:absolute;inset:-44px -4%;background:radial-gradient(#bbfa8644 1px,transparent 1.3px) 0 0/16px 16px;mask-image:linear-gradient(135deg,black,transparent 54%,black);z-index:-1}
+.play{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;display:flex;align-items:center;gap:12px;color:white;background:#141715ed;border:1px solid #ffffff45;box-shadow:0 8px 32px #0009;border-radius:40px;padding:9px 20px 9px 9px;font:600 15px 'Segoe UI',sans-serif;cursor:pointer}
+.play:before{content:"▶";background:#c5fa82;color:#101410;border-radius:50%;width:42px;line-height:42px;text-indent:3px}
+.play span{font:13px Consolas,monospace;color:#b8c1b6}
+.play[hidden]{display:none}
+.play:hover{border-color:#c5fa82}
+.tag{display:inline-flex;align-items:center;gap:10px}
+.tag svg{fill:currentColor;width:15px}
+.download{box-shadow:0 5px 25px #adff6515;transition:transform .2s}
+.download:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid white;outline-offset:5px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);width:min(1190px,90%);margin:auto;border-top:1px solid #303534;padding:34px 0 40px;gap:5%}
+.features article{display:grid;grid-template-columns:40px 1fr;gap:5px 14px}
+.features svg{width:40px;height:40px;padding:9px;color:#c5fa82;background:#1d261d;border:1px solid #374233;border-radius:12px;grid-row:span 2;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+h2{font-size:18px;letter-spacing:-.45px;margin:0}
+.features p{font-size:15px;margin:0;line-height:1.5}
 video{display:block;width:100%;aspect-ratio:1000/740;background:#090909;border-radius:10px;box-shadow:0 12px 30px #0006}
 .caption{padding:15px 3px 0}
 footer{border-top:1px solid #303134;padding:24px 0}
 footer a:hover{text-decoration:underline}
 @media(max-width:850px){
-main{display:block;max-width:610px;padding:48px 0}
+.features{grid-template-columns:1fr;gap:24px;max-width:610px}main{display:block;max-width:610px;padding:48px 0}
 figure{margin-top:40px}
 h1{font-size:clamp(42px,9vw,66px)}
 header{height:74px}.brand{font-size:17px;gap:6px}.source{padding:8px 10px}
@@ -50,19 +67,48 @@ p{font-size:17px}.brand img{width:28px}
 </header>
 <main>
 <section>
-<small class="tag">Windows · x64</small>
-<h1>One project.<br><em>One click.</em></h1>
-<p>Save your editor, PowerShell commands and browser tabs for each project. Start them together whenever you’re ready to code.</p>
+<small class="tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg>Windows x64</small>
+<h1>Your setup.<br><em>One click.</em></h1>
+<p>Launch your editor, run commands and open browser tabs together. Save a different setup for every project.</p>
 <a class="download" href="https://github.com/aliteaxolot/Code-Launcher/releases/download/v0.1.0/Code-Launcher-Setup-0.1.0.exe">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
 Download for Windows</a>
 <small>v0.1.0 · .exe · 122 MB</small>
 </section>
 <figure>
-<div class="frame"><video controls playsinline preload="metadata" poster="preview.png" src="demo.mp4" aria-label="Code Launcher demo showing a Vite project, saved tabs and launch review"></video></div>
-<figcaption class="caption"><span>Watch the demo</span><span>00:15</span></figcaption>
+<div class="frame"><video controls playsinline preload="metadata" poster="preview.png" src="demo.mp4" aria-label="Code Launcher demo showing a Vite project, saved tabs and launch review"></video>
+<button class="play" hidden>Watch demo <span>0:15</span></button>
+</div>
+
 </figure>
 </main>
+<section class="features" aria-label="Features">
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 12h18"/></svg>
+<h2>Project profiles</h2><p>Switch between saved setups for the same folder.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>
+<h2>Command detection</h2><p>Get a suggested start command based on your project files.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 2 2 4-4M12 6h9M3 16l2 2 4-4m3 2h9"/></svg>
+<h2>Launch preview</h2><p>Review the commands, apps and tabs before you start.</p></article>
+</section>
+<script>
+const video = document.querySelector('video')
+const play = document.querySelector('.play')
+function showPreview() {
+  video.controls = false
+  play.hidden = false
+}
+showPreview()
+play.onclick = async () => {
+  play.hidden = true
+  video.controls = true
+  video.focus()
+  try { await video.play() } catch { video.controls = true }
+}
+video.onended = () => {
+  video.load()
+  showPreview()
+}
+</script>
 <footer><span>Code Launcher</span><a href="https://github.com/aliteaxolot/Code-Launcher/releases">All releases ↗</a></footer>
 </body>
 </html>
